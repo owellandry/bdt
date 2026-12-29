@@ -5,3 +5,6 @@ datos/
 minutos.npy
 papel/
 papel25/
+*.sqlite
+*.sqlite-*
+.venv5/
