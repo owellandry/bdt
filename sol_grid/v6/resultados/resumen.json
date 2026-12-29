@@ -1,0 +1,22 @@
+{
+  "inicio_utc": "2026-01-01",
+  "fin_utc": "2026-12-27",
+  "minutos": 519840,
+  "inicial_usdc": 5.0,
+  "efectivo_usdc": 5.0,
+  "sol": 0.0,
+  "residuo_sol": 0.0,
+  "patrimonio_estimado_usdc": 5.0,
+  "compras": 0,
+  "ventas": 0,
+  "ganadoras": 0,
+  "abiertas": 0,
+  "max_minutos": 0,
+  "intentos_bajo_minimo": 0,
+  "minutos_con_propuesta": 264549,
+  "minutos_que_cumplen_minimo_compra": 95,
+  "minutos_con_salida_admisible": 0,
+  "cruces_de_compra": 33,
+  "rechazadas_por_compra": 33,
+  "rechazadas_por_salida": 0
+}

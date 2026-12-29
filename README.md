@@ -1,5 +1,7 @@
 # BDT · Simulador de trading
 
+**[V6 · Prueba con 5 USDC ficticios](sol_grid/v6/README.md)**. La simulación registró [33 cruces](sol_grid/v6/resultados/eventos.csv). Ninguno alcanzó el mínimo de compra tras redondear la cantidad de SOL.
+
 La versión actual está en [sol_grid](sol_grid/README.md). Simula una rejilla de SOL/USDC con saldo ficticio y datos de Binance Spot. Consulta los [resultados históricos](sol_grid/resultados.csv) o abre localmente [panel.html](sol_grid/panel.html).
 
 Para reproducir el análisis desde una copia nueva, entra en sol_grid, usa Python 3.11 e instala las dependencias de esa carpeta. Ejecuta python datos.py para descargar y validar las velas antes de lanzar las pruebas. No se necesitan claves de trading.

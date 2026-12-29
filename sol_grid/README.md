@@ -1,5 +1,9 @@
 # SOL/USDC · rejilla con confirmación de rebote
 
+**[V6 con 5 USDC ficticios](v6/README.md)** · [Resumen de 2026](v6/resultados/resumen.json) · [Detalle de los 33 cruces](v6/resultados/eventos.csv). Usa una cuenta separada de V5.
+
+**V5 de papel.** [Comparación sin reiniciar la cuenta](v5/informe.html) · [Instalación, perfiles y continuidad de V4](v5/README.md). El resto de esta página describe la referencia V4.
+
 Abre [el panel histórico](./panel.html) en el navegador. Todo funciona con dinero ficticio. El programa solo lee datos públicos y archivos locales. No incluye firma de órdenes ni conexión a una cuenta de trading. El saldo y los rendimientos se expresan en USDC. No se simulan impuestos, intereses del efectivo ni cambios del valor de USDC frente a otras monedas.
 
 ## Lectura de resultados
