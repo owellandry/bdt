@@ -18,3 +18,12 @@ __pycache__/
 /*.v3/
 /*.informe/
 /sinvpn-rtt.csv
+
+# Datos y cuentas locales de BDT, incluidas las de instalaciones previas
+datos/
+minutos.npy
+*.sqlite
+*.sqlite-*
+papel/
+papel25/
+.venv5/
