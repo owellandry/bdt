@@ -1,0 +1,9 @@
+Mercados reservados 8 transacciones 2400
+datos-20261229-003017 8 2400 806 538 1798481427
+ajuste (-0.05, 0.005, 10, 15) saldo 102.7585 caida 0.1218 total 4 ganan 3 abiertas 0
+base (0, 0.005, 10, 15) saldo 99.5038 caida 0.9989 total 6 ganan 1 abiertas 0
+prueba (-0.05, 0.005, 10, 15) saldo 101.5997 caida 0.4577 total 4 ganan 3 abiertas 0
+estres (-0.05, 0.005, 10, 15) saldo 99.1110 caida 1.7674 total 4 ganan 1 abiertas 0
+control_base (0, 0.005, 10, 15) saldo 94.1961 caida 5.8039 total 5 ganan 0 abiertas 1
+control (-0.05, 0.005, 10, 15) saldo 94.1710 caida 6.1740 total 13 ganan 2 abiertas 0
+control_estres (-0.05, 0.005, 10, 15) saldo 93.0557 caida 7.1866 total 12 ganan 2 abiertas 0

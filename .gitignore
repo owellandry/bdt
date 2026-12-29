@@ -1,0 +1,20 @@
+# Local workspace and credentials
+.codex-attachments/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+
+# Raw recordings and local simulation runs
+/*.gz
+/*.jsonl
+/datos-*/
+/*.v3/
+/*.informe/
+/sinvpn-rtt.csv

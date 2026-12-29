@@ -1,0 +1,59 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOL / USDC · Laboratorio de rejilla</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1130px;padding:32px 24px 80px;background:#0b1019;color:#ebf1fa;font:15px/1.55 system-ui;font-variant-numeric:tabular-nums}
+.flex,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{color:#92b5dd;font:600 12px system-ui;letter-spacing:1.5px}header span{color:#67dfbf}
+h1,h2{margin:0}h1{font-size:clamp(26px,4vw,42px);letter-spacing:-1.6px}h2{font-size:18px;letter-spacing:-.3px;margin-bottom:8px}
+nav{justify-content:start;gap:6px}button{border-radius:7px;background:#192335;border:1px solid #324055;color:#ccdaee;font:600 14px system-ui;padding:10px 14px;cursor:pointer}
+button[aria-pressed=true]{color:#0b2028;background:#77e0cc;border-color:#77e0cc}p,small,th{color:#a6b6cb}p{margin:6px 0 14px}
+.top{margin:18px 0}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+article,section{background:#131d2b;border:1px solid #26384e;border-radius:14px;padding:18px}strong{font-size:clamp(19px,2.5vw,28px);display:block}
+section{margin-top:15px}.pos{color:#77e0cc}.neg{color:#ffab93}#note{border-left:3px solid #d9b272;padding-left:15px;color:#e6d5ae;margin:16px 0}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}td,th{padding:9px 12px;border-bottom:1px solid #243145}th{font-size:12px;font-weight:500}td:first-child,th:first-child{text-align:left}
+canvas{display:block;width:100%;height:245px;cursor:crosshair;touch-action:pan-y}#hover{min-height:24px;color:#c5d4ed}
+#months{display:grid;grid-template-columns:repeat(12,1fr);gap:5px}#months div{padding:10px 0;text-align:center;font-size:13px;border-radius:5px}#months small{display:block}
+#months .neg{background:#39252a}#months .pos{background:#123533}footer{margin-top:24px;color:#a6b6cb;font-size:13px}a{color:#9ac7ff}
+@media(max-width:850px){#months{grid-template-columns:repeat(6,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){body{padding:20px 12px}article,section{padding:12px}#months{grid-template-columns:repeat(3,1fr)}button{font-size:12px;padding:8px}canvas{height:210px}}
+</style></head><body>
+<header class="flex"><span>● &nbsp; SIMULACIÓN HISTÓRICA</span>BINANCE SPOT &nbsp; / &nbsp; 1 MIN</header>
+<div class="flex top"><h1>SOL / USDC</h1><nav><button data-p="control">Prueba 2026</button><button data-p="continuo">Sin reiniciar</button><button data-p="ajuste">Ajuste 2024–25</button></nav></div>
+<p id="range"></p><div class="cards" id="cards"></div><p id="note"></p>
+<section><div class="flex"><h2>Patrimonio al cierre diario</h2><small>USDC · La línea discontinua marca el saldo inicial</small></div><canvas id="plot" aria-label="Patrimonio estimado por día"></canvas><div id="hover"></div></section>
+<section><h2>Rentabilidad mensual</h2><div id="months"></div></section>
+<section><h2>Comparación con el mismo saldo inicial</h2><div class="scroll" id="comparison"></div><p>En estrés se retrasa la entrada una vela adicional y el margen de ejecución sube del 0,03 % al 0,10 %. Los lotes de 25 USDC son una prueba adicional posterior al ajuste. El patrimonio incluye las posiciones pendientes a su valor estimado de salida.</p></section>
+<section><h2>Compras pendientes de venta</h2><div class="scroll" id="lots"></div><p id="net"></p></section>
+<footer>Los resultados son simulados. Cada lote cuesta hasta 50 USDC. El modelo exige un 0,6 % neto para cerrar la posición principal y descuenta una comisión del 0,1 % por lado. Las velas no permiten comprobar la prioridad real de las órdenes. La caída máxima se mide con cierres de un minuto. El último mes de 2026 termina el día 27 UTC. <a href="resultados.csv">Descargar resumen</a> · <a href="sensibilidad.csv">Sensibilidad</a> · <a href="fuentes.csv">Fuentes</a></footer>
+<script>
+const data=__DATOS__, el=id=>document.getElementById(id), fmt=(x,n=2)=>Number(x).toLocaleString('es-ES',{minimumFractionDigits:n,maximumFractionDigits:n}), pct=x=>(x>0?'+':'')+fmt(x)+' %', tone=x=>x>=0?'pos':'neg'
+const table=(headers,rows)=>'<table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+let daily
+function draw(i){
+const c=el('plot'),ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,r=devicePixelRatio||1;c.width=w*r;c.height=h*r;ctx.scale(r,r)
+const v=[1000,...daily.map(row=>row[1])],lo=Math.floor(Math.min(...v)/10)*10-5,hi=Math.ceil(Math.max(...v)/10)*10+5,x=j=>55+(w-65)*j/(daily.length-1),y=a=>12+(h-40)*(hi-a)/(hi-lo)
+ctx.font='12px system-ui';ctx.lineWidth=1;ctx.fillStyle='#a4b6d2'
+for(let j=0;j<=4;j++){let a=lo+j*(hi-lo)/4;ctx.fillText(fmt(a,0),2,y(a)+4);ctx.strokeStyle='#263649';ctx.beginPath();ctx.moveTo(55,y(a));ctx.lineTo(w-10,y(a));ctx.stroke()}
+ctx.strokeStyle='#adbad0';ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(55,y(1000));ctx.lineTo(w-10,y(1000));ctx.stroke();ctx.setLineDash([])
+ctx.strokeStyle='#77e0cc';ctx.lineWidth=2;ctx.beginPath();daily.forEach((row,j)=>ctx.lineTo(x(j),y(row[1])));ctx.stroke()
+ctx.fillText(daily[0][0],55,h-4);ctx.fillText(daily.at(-1)[0],w-80,h-4)
+const row=daily[i];ctx.beginPath();ctx.fillStyle='#fff';ctx.arc(x(i),y(row[1]),4,0,7);ctx.fill()
+el('hover').textContent=row[0]+'   ·   '+fmt(row[1])+' USDC   ·   SOL a '+fmt(row[2])+'   ·   '+row[3]+' lotes abiertos'
+}
+function show(key){
+document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===key))
+const z=data[key],s=z.stats[0];daily=z.d
+el('range').textContent=daily[0][0]+' — '+daily.at(-1)[0]+' UTC   ·   1.000 USDC ficticios   ·   Sin apalancamiento'
+el('cards').innerHTML=[['Patrimonio',fmt(s.patrimonio),'USDC'],['Resultado',pct(s.retorno_pct),s.meses_positivos+' de '+s.meses+' meses positivos','pos'],['Caída máxima',fmt(s.caida_pct)+' %','Desde el máximo','neg'],['Ventas',s.ventas,fmt(s.mediana_min,0)+' min de mediana']].map(r=>'<article><small>'+r[0]+'</small><strong class="'+(r[3]||'')+'">'+r[1]+'</strong><small>'+r[2]+'</small></article>').join('')
+const carry=data.continuo.stats[0].patrimonio/data.ajuste.stats[0].patrimonio-1
+el('note').textContent=key==='ajuste'?'Los parámetros se eligieron con estos dos años de datos. La prueba independiente comienza en 2026.':'Empezando 2026 sin SOL, el resultado fue '+pct(data.control.stats[0].retorno_pct)+'. Conservando los lotes y el saldo de 2025, el mismo periodo dio '+pct(carry*100)+'.'
+el('months').innerHTML=z.m.map(r=>'<div class="'+tone(r.retorno_pct)+'"><small>'+r.mes+'</small>'+pct(r.retorno_pct)+'</div>').join('')
+const labels=['Rejilla + rebote','Rebote bajo estrés','Rejilla simple','Rebote alternativo','Lotes de 25 USDC','Lotes de 25 bajo estrés']
+el('comparison').innerHTML=table(['Regla','Resultado','Caída máx.','Ventas','Abiertas'],z.stats.map((r,j)=>[labels[j],pct(r.retorno_pct),fmt(r.caida_pct)+' %',r.ventas,r.abiertas]).concat([['Conservar USDC','0,00 %','0,00 %','0','0'],['Comprar y mantener SOL',pct(s.comprar_y_mantener_pct),'—','0','1']]))
+el('lots').innerHTML=table(['Entrada UTC','Cantidad SOL','Compra','Venta límite','Días','Neto USDC'],z.p.map(r=>[r.entrada_utc,fmt(r.sol,3),fmt(r.precio_compra),fmt(r.limite),fmt(r.dias,1),fmt(r.neto_estimado)]))
+el('net').textContent='Efectivo '+fmt(s.efectivo)+' USDC · Beneficio cerrado '+fmt(s.cerrado)+' USDC · Resultado pendiente '+fmt(s.abierto)+' USDC'
+draw(daily.length-1)
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.dataset.p))
+el('plot').onpointermove=e=>draw(Math.max(0,Math.min(daily.length-1,Math.round((e.offsetX-55)/(e.target.clientWidth-65)*(daily.length-1)))))
+window.onresize=()=>draw(daily.length-1);show('control')
+</script></body></html>
