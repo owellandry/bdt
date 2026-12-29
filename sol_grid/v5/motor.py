@@ -33,14 +33,19 @@ def nuevo_rango(anterior, alto, bajo, cierre, previo):
 
 
 @njit(cache=True)
-def oferta(cierre, previo4h, rango, regla, efectivo, comision):
+def precio_limite(cierre, previo4h, rango, regla):
     # Cotización pasiva válida solo un minuto, calculada con velas ya cerradas.
     if cierre > previo4h * (1.0 - regla.caida4h):
-        return 0.0, 0.0
+        return 0.0
     paso = max(regla.distancia, regla.rango * rango)
     if paso >= 0.10:
-        return 0.0, 0.0
-    precio = math.floor(cierre * (1.0 - paso) * 100.0) / 100.0
+        return 0.0
+    return math.floor(cierre * (1.0 - paso) * 100.0) / 100.0
+
+
+@njit(cache=True)
+def oferta(cierre, previo4h, rango, regla, efectivo, comision):
+    precio = precio_limite(cierre, previo4h, rango, regla)
     if precio <= 0:
         return 0.0, 0.0
     q = min(
